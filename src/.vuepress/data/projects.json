@@ -1,0 +1,38 @@
+{
+  "fetchedAt": "2026-12-26T08:00:15.181Z",
+  "source": "https://github.com/APImonO?tab=repositories",
+  "repos": [
+    {
+      "name": "dsh-local-kb",
+      "description": "本地知识库（ONNX 中文向量 + MCP 服务 + DSH 插件）：不依赖外部服务，聊天时自动检索注入",
+      "htmlUrl": "https://github.com/APImonO/dsh-local-kb",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "license": "MIT",
+      "topics": [
+        "chinese",
+        "deepseek-harness",
+        "embeddings",
+        "knowledge-base",
+        "mcp",
+        "onnx",
+        "rag"
+      ],
+      "pushedAt": "2026-12-14T10:15:30Z"
+    },
+    {
+      "name": "dsh-sandbox-router",
+      "description": "Opt-in, multi-backend execution sandbox for DeepSeek Harness: run Linux commands in WSL2/Docker/SSH without changing the model's tools.",
+      "htmlUrl": "https://github.com/APImonO/dsh-sandbox-router",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "license": "MIT",
+      "topics": [],
+      "pushedAt": "2026-12-05T06:45:13Z"
+    }
+  ]
+}

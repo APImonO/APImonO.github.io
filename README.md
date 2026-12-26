@@ -10,7 +10,18 @@
 pnpm install
 pnpm docs:dev      # 开发预览，默认 http://localhost:8080
 pnpm docs:build    # 构建，输出到 src/.vuepress/dist
+pnpm fetch:projects  # 只刷新项目数据
 ```
+
+`docs:dev` / `docs:build` 在运行前都会自动执行 `fetch:projects`。
+
+## 项目区自动抓取
+
+首页的“开源项目”不是手写的：`scripts/fetch-projects.mjs` 会抓取 `APImonO` 的 GitHub 公开仓库（排除 fork 和个人主页仓库，按最近更新排序，最多 12 个），写入 `src/.vuepress/data/projects.json`，再由 `ProjectList.vue` 渲染卡片（描述、语言、Stars、Fork、协议、topics、更新时间）。
+
+- 抓取失败（断网、限流）时沿用上次缓存的 `projects.json`，不会让构建失败；
+- 可选环境变量 `GITHUB_TOKEN` 或 `GH_TOKEN` 提高 API 限额；不设时先匿名请求，失败再尝试 `gh` CLI；
+- 想排除别的仓库或改数量：改 `scripts/fetch-projects.mjs` 顶部的 `EXCLUDE` / `MAX_REPOS`。
 
 ## 部署
 
@@ -41,26 +52,30 @@ GitHub Pages 设置为从 `gh-pages` 分支的 `/` 目录发布（`.nojekyll` �
 
 ```
 src/
-  README.md                    # 主页（front matter 控制首页显示什么）
+  README.md                    # 主页（front matter 控制 hero，正文里放 <ProjectList />）
   guestbook/README.md          # 留言板页面
   .vuepress/
     config.ts                  # 站点配置（标题、语言、description、head）
     theme.ts                   # 主题配置（logo、导航、页脚、评论、markdown 增强等）
     navbar.ts                  # 顶部导航
     giscus.ts                  # Giscus 留言板 ID 配置
-    client.ts                  # 客户端配置（注册 GuestbookNotice 组件）
-    components/                # 自定义 Vue 组件
+    client.ts                  # 客户端配置（注册自定义组件）
+    components/                # ProjectList.vue（项目卡片）、GuestbookNotice.vue
+    data/projects.json         # 自动抓取的 GitHub 项目数据（缓存）
     styles/config.scss         # 主题色等样式变量
     styles/index.scss          # 自定义样式（hero、页脚标签、留言板提示）
     public/                    # 静态资源（头像 avatar.webp、favicon、明暗背景图）
-scripts/deploy.mjs             # 一键部署脚本
+scripts/
+  fetch-projects.mjs           # 抓取 GitHub 公开仓库 → data/projects.json
+  deploy.mjs                   # 一键部署
 ```
 
 ## 想改内容
 
-- **主页文字 / 项目卡片**：改 `src/README.md` 的 front matter。
+- **hero 文案 / 按钮**：改 `src/README.md` 的 front matter。
 - **头像**：替换 `src/.vuepress/public/avatar.webp`（建议圆角方形），并同步 `favicon.ico`。
 - **背景**：替换 `src/.vuepress/public/assets/bg-light.svg`、`bg-dark.svg`。
 - **主题色**：改 `src/.vuepress/styles/config.scss` 里的 `$theme-color`。
 - **导航链接**：改 `src/.vuepress/navbar.ts`。
 - **页脚标签**：改 `src/.vuepress/theme.ts` 的 `footer`。
+- **项目卡片样式**：改 `src/.vuepress/components/ProjectList.vue` 的 `<style>`。

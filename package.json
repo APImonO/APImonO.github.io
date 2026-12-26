@@ -5,9 +5,10 @@
   "description": "APImonO 的个人主页",
   "type": "module",
   "scripts": {
-    "docs:dev": "vuepress-vite dev src",
-    "docs:build": "vuepress-vite build src",
-    "docs:clean-dev": "vuepress-vite dev src --clean-cache",
+    "fetch:projects": "node scripts/fetch-projects.mjs",
+    "docs:dev": "node scripts/fetch-projects.mjs && vuepress-vite dev src",
+    "docs:build": "node scripts/fetch-projects.mjs && vuepress-vite build src",
+    "docs:clean-dev": "node scripts/fetch-projects.mjs && vuepress-vite dev src --clean-cache",
     "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": {
