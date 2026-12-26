@@ -7,9 +7,9 @@ import { enNavbar, zhNavbar } from "./navbar.js";
 const commentsReady = Boolean(giscusConfig.repoId && giscusConfig.categoryId);
 
 const footerEn =
-  '© 2026 APImonO · Built with VuePress Theme Hope · <span class="made-by-deepseek">Made by DeepSeek</span>';
+  '© 2026 APImonO · Built with VuePress Theme Hope · <span class="ds-assisted">DS 辅助生成</span>';
 const footerZh =
-  '© 2026 APImonO · 用 VuePress Theme Hope 搭建 · <span class="made-by-deepseek">Made by DeepSeek</span>';
+  '© 2026 APImonO · 用 VuePress Theme Hope 搭建 · <span class="ds-assisted">DS 辅助生成</span>';
 
 export default hopeTheme({
   hostname: "https://apimono.github.io",
@@ -64,7 +64,8 @@ export default hopeTheme({
             category: giscusConfig.category,
             categoryId: giscusConfig.categoryId,
             comment: false,
-            mapping: "pathname",
+            // 英文/中文留言板用同一个 term（frontmatter 里的 commentID），共享同一条 Discussion 线程
+            mapping: "specific",
             inputPosition: "top",
             reactionsEnabled: true,
             lightTheme: "light",

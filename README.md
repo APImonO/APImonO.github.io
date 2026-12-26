@@ -38,7 +38,7 @@ GitHub Pages 设置为从 `gh-pages` 分支的 `/` 目录发布（`.nojekyll` �
 
 ## 留言板（Giscus）
 
-留言板页面是 `src/guestbook/README.md`（英文）与 `src/zh/guestbook/README.md`（中文），评论区基于 [Giscus](https://giscus.app/zh-CN)（GitHub Discussions），只在这两个页面显示；两个页面各自对应一个 Discussion 线程。已配置好 `APImonO/APImonO.github.io` 的 `General` 分类，并已安装 Giscus App。
+留言板页面是 `src/guestbook/README.md`（英文）与 `src/zh/guestbook/README.md`（中文），评论区基于 [Giscus](https://giscus.app/zh-CN)（GitHub Discussions），只在这两个页面显示；两个页面共用同一条 Discussion 线程（`mapping: "specific"`，frontmatter 里 `commentID: guestbook`，界面语言随页面自动切换）。已配置好 `APImonO/APImonO.github.io` 的 `General` 分类，并已安装 Giscus App。
 
 - 留言需要登录 GitHub 账号；
 - 如需更换留言仓库，改 `src/.vuepress/giscus.ts` 的 `repo` / `repoId` / `category` / `categoryId`，例如查询：

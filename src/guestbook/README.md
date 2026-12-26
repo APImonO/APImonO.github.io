@@ -2,6 +2,7 @@
 title: Guestbook
 icon: comment-dots
 comment: true
+commentID: guestbook
 ---
 
 Leave a thought, a suggestion, or just say hi 👋
