@@ -9,7 +9,7 @@
 // 没填 ID 时留言板会显示一条“待接入”的提示，不会报错。
 export const giscusConfig = {
   repo: "APImonO/APImonO.github.io",
-  repoId: "",
+  repoId: "R_kgDOWiNqDQ",
   category: "General",
-  categoryId: "",
+  categoryId: "DIC_kwDOWiNqDc4DOZe-",
 };
