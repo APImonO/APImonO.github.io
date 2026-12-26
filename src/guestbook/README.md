@@ -1,11 +1,11 @@
 ---
-title: 留言板
+title: Guestbook
 icon: comment-dots
 comment: true
 ---
 
-欢迎在这里留下你的想法、建议，或者只是打个招呼 👋
+Leave a thought, a suggestion, or just say hi 👋
 
-留言需要登录 GitHub 账号，内容会保存在本仓库的 Discussions 里。
+Comments use GitHub Discussions — sign in with your GitHub account to post.
 
 <GuestbookNotice />

@@ -1,10 +1,15 @@
 import { hopeTheme } from "vuepress-theme-hope";
 
 import { giscusConfig } from "./giscus.js";
-import navbar from "./navbar.js";
+import { enNavbar, zhNavbar } from "./navbar.js";
 
 // repoId / categoryId 填好后才启用 Giscus 评论区
 const commentsReady = Boolean(giscusConfig.repoId && giscusConfig.categoryId);
+
+const footerEn =
+  '© 2026 APImonO · Built with VuePress Theme Hope · <span class="made-by-deepseek">Made by DeepSeek</span>';
+const footerZh =
+  '© 2026 APImonO · 用 VuePress Theme Hope 搭建 · <span class="made-by-deepseek">Made by DeepSeek</span>';
 
 export default hopeTheme({
   hostname: "https://apimono.github.io",
@@ -18,11 +23,19 @@ export default hopeTheme({
   repo: "APImonO/APImonO.github.io",
   docsDir: "src",
 
-  navbar,
+  locales: {
+    "/": {
+      navbar: enNavbar,
+      footer: footerEn,
+      displayFooter: true,
+    },
+    "/zh/": {
+      navbar: zhNavbar,
+      footer: footerZh,
+      displayFooter: true,
+    },
+  },
 
-  footer:
-    '© 2026 APImonO · 用 VuePress Theme Hope 搭建 · <span class="made-by-deepseek">Made by DeepSeek</span>',
-  displayFooter: true,
   copyright: false,
 
   markdown: {

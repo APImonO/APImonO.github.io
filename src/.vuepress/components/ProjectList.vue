@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { useRoute } from "vuepress/client";
+
 import projectsData from "../data/projects.json";
 
 interface Project {
@@ -17,6 +20,28 @@ interface Project {
 const repos = (projectsData.repos ?? []) as Project[];
 const fetchedAt = projectsData.fetchedAt as string | null;
 const source = projectsData.source as string;
+
+// 英文为默认语言，/zh/ 下显示中文
+const route = useRoute();
+const isZh = computed(() => route.path.startsWith("/zh/"));
+
+const ui = computed(() =>
+  isZh.value
+    ? {
+        noDesc: "这个仓库还没有写描述。",
+        empty: "暂时没有可显示的公开项目，去 ",
+        emptyTail: " 看看吧。",
+        foot: "数据自动抓取自",
+        updated: "更新于",
+      }
+    : {
+        noDesc: "This repository doesn't have a description yet.",
+        empty: "No public projects to show yet — check out ",
+        emptyTail: ".",
+        foot: "Data pulled automatically from",
+        updated: "Updated",
+      },
+);
 
 const langColors: Record<string, string> = {
   JavaScript: "#f1e05a",
@@ -62,9 +87,7 @@ const fmtDate = (iso: string | null) => {
           <span class="project-name">{{ repo.name }}</span>
           <span class="project-go" aria-hidden="true">↗</span>
         </div>
-        <p class="project-desc">
-          {{ repo.description || "这个仓库还没有写描述。" }}
-        </p>
+        <p class="project-desc">{{ repo.description || ui.noDesc }}</p>
         <div v-if="repo.topics && repo.topics.length" class="project-topics">
           <span
             v-for="topic in repo.topics.slice(0, 4)"
@@ -83,21 +106,20 @@ const fmtDate = (iso: string | null) => {
           <span class="project-meta-item">Fork {{ repo.forks }}</span>
           <span v-if="repo.license" class="project-meta-item">{{ repo.license }}</span>
           <span v-if="repo.pushedAt" class="project-meta-item project-date">
-            更新于 {{ fmtDate(repo.pushedAt) }}
+            {{ ui.updated }} {{ fmtDate(repo.pushedAt) }}
           </span>
         </div>
       </a>
     </div>
     <p v-else class="project-empty">
-      暂时没有可显示的公开项目，去
-      <a :href="source" target="_blank" rel="noopener noreferrer">GitHub</a>
-      看看吧。
+      {{ ui.empty }}
+      <a :href="source" target="_blank" rel="noopener noreferrer">GitHub</a>{{ ui.emptyTail }}
     </p>
 
     <p class="project-foot">
-      数据自动抓取自
+      {{ ui.foot }}
       <a :href="source" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <template v-if="fetchedAt"> · 更新于 {{ fmtDate(fetchedAt) }}</template>
+      <template v-if="fetchedAt"> · {{ ui.updated }} {{ fmtDate(fetchedAt) }}</template>
     </p>
   </div>
 </template>
