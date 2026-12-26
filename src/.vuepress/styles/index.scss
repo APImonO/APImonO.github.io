@@ -1,1 +1,87 @@
-// 在这里写自定义样式
+// 首页 hero：JetBrains 风格的深蓝光晕背景，明暗模式下都用白字
+.vp-hero-info-wrapper {
+  .vp-hero-title {
+    background: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    font-family: "JetBrains Sans", "Inter", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 24px rgba(2, 8, 30, 0.45);
+  }
+
+  #main-description {
+    color: rgba(226, 235, 255, 0.82) !important;
+  }
+
+  .vp-hero-image {
+    border-radius: 28px;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+
+  .vp-hero-action {
+    border: 1px solid transparent;
+    font-weight: 600;
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &.primary {
+      background: #ffffff !important;
+      border-color: #ffffff !important;
+      color: #0b0f1c !important;
+
+      &:hover {
+        background: #e8efff !important;
+        border-color: #e8efff !important;
+      }
+    }
+
+    &.default {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-color: rgba(255, 255, 255, 0.55) !important;
+      color: #ffffff !important;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.14) !important;
+        border-color: #ffffff !important;
+      }
+    }
+  }
+}
+
+// 页脚：Made by DeepSeek 标签
+.made-by-deepseek {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0.35em;
+  padding: 0.12em 0.72em;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #087cfa 0%, #6b57ff 55%, #fe315d 100%);
+  color: #ffffff;
+  font-size: 0.86em;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+// 留言板：未完成 Giscus 配置时的提示
+.guestbook-notice {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px dashed var(--vp-c-border, #d0d7de);
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft, rgba(127, 127, 127, 0.06));
+  font-size: 0.95rem;
+  line-height: 1.7;
+}

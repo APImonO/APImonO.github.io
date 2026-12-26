@@ -1,6 +1,10 @@
 import { hopeTheme } from "vuepress-theme-hope";
 
+import { giscusConfig } from "./giscus.js";
 import navbar from "./navbar.js";
+
+// repoId / categoryId 填好后才启用 Giscus 评论区
+const commentsReady = Boolean(giscusConfig.repoId && giscusConfig.categoryId);
 
 export default hopeTheme({
   hostname: "https://apimono.github.io",
@@ -10,13 +14,14 @@ export default hopeTheme({
     url: "https://github.com/APImonO",
   },
 
-  logo: "/logo.svg",
+  logo: "/avatar.webp",
   repo: "APImonO/APImonO.github.io",
   docsDir: "src",
 
   navbar,
 
-  footer: "© 2026 APImonO · 用 VuePress Theme Hope 搭建",
+  footer:
+    '© 2026 APImonO · 用 VuePress Theme Hope 搭建 · <span class="made-by-deepseek">Made by DeepSeek</span>',
   displayFooter: true,
   copyright: false,
 
@@ -37,6 +42,23 @@ export default hopeTheme({
   },
 
   plugins: {
+    ...(commentsReady
+      ? {
+          comment: {
+            provider: "Giscus",
+            repo: giscusConfig.repo as `${string}/${string}`,
+            repoId: giscusConfig.repoId,
+            category: giscusConfig.category,
+            categoryId: giscusConfig.categoryId,
+            comment: false,
+            mapping: "pathname",
+            inputPosition: "top",
+            reactionsEnabled: true,
+            lightTheme: "light",
+            darkTheme: "dark",
+          },
+        }
+      : {}),
     icon: {
       prefix: "fa6-solid:",
       // 图标打包进站点，不依赖外部 CDN / Iconify API
@@ -48,6 +70,7 @@ export default hopeTheme({
           "database",
           "cube",
           "code",
+          "comment-dots",
           "fa6-brands:github",
         ],
       },

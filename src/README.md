@@ -3,7 +3,7 @@ home: true
 icon: house
 heroText: 你好，我是 APImonO
 tagline: 一些开源小工具，以及正在折腾的东西。
-heroImage: /logo.svg
+heroImage: /avatar.webp
 bgImage: /assets/bg-light.svg
 bgImageDark: /assets/bg-dark.svg
 bgImageStyle:
