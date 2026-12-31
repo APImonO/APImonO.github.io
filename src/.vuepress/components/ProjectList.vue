@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRoute } from "vuepress/client";
 
 import projectsData from "../data/projects.json";
@@ -17,9 +17,114 @@ interface Project {
   pushedAt: string | null;
 }
 
-const repos = (projectsData.repos ?? []) as Project[];
-const fetchedAt = projectsData.fetchedAt as string | null;
+interface RawRepo {
+  name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  license: { spdx_id?: string | null } | null;
+  topics?: string[];
+  pushed_at: string | null;
+  fork: boolean;
+}
+
+const GITHUB_USER = "APImonO";
+const MAX_REPOS = 12;
+const CACHE_TTL = 10 * 60 * 1000;
+const CACHE_KEY = "apimono-github-projects-v1";
+const EXCLUDE = new Set([`${GITHUB_USER}.github.io`]);
+
 const source = projectsData.source as string;
+
+// 构建时写入的数据：首屏直接显示，也是实时抓取失败时的兜底
+const baked = projectsData as {
+  fetchedAt: string | null;
+  repos: Project[];
+};
+const repos = ref<Project[]>(baked.repos ?? []);
+const fetchedAt = ref<string | null>(baked.fetchedAt);
+
+function toProject(repo: RawRepo): Project {
+  return {
+    name: repo.name,
+    description: repo.description ?? "",
+    htmlUrl: repo.html_url,
+    homepage: repo.homepage || null,
+    language: repo.language ?? null,
+    stars: repo.stargazers_count ?? 0,
+    forks: repo.forks_count ?? 0,
+    license:
+      repo.license &&
+      repo.license.spdx_id &&
+      repo.license.spdx_id !== "NOASSERTION"
+        ? repo.license.spdx_id
+        : null,
+    topics: Array.isArray(repo.topics) ? repo.topics : [],
+    pushedAt: repo.pushed_at ?? null,
+  };
+}
+
+function normalize(raw: RawRepo[]): Project[] {
+  return raw
+    .filter((repo) => !repo.fork && !EXCLUDE.has(repo.name))
+    .sort(
+      (a, b) =>
+        new Date(b.pushed_at ?? 0).getTime() -
+        new Date(a.pushed_at ?? 0).getTime(),
+    )
+    .slice(0, MAX_REPOS)
+    .map(toProject);
+}
+
+// 打开页面时实时抓取；失败（限流 / 断网）就继续显示构建时的数据
+onMounted(async () => {
+  if (typeof window === "undefined") return;
+
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null") as
+      | { savedAt: number; fetchedAt: string; repos: Project[] }
+      | null;
+    if (
+      cached &&
+      Array.isArray(cached.repos) &&
+      Date.now() - cached.savedAt < CACHE_TTL
+    ) {
+      repos.value = cached.repos;
+      fetchedAt.value = cached.fetchedAt;
+      return;
+    }
+  } catch {
+    // sessionStorage 不可用时忽略缓存，继续实时抓取
+  }
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed&direction=desc&type=owner`,
+      { headers: { Accept: "application/vnd.github+json" } },
+    );
+    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+    const raw = (await res.json()) as RawRepo[];
+    const next = normalize(raw);
+    if (!next.length) return;
+
+    const now = new Date().toISOString();
+    repos.value = next;
+    fetchedAt.value = now;
+    try {
+      sessionStorage.setItem(
+        CACHE_KEY,
+        JSON.stringify({ savedAt: Date.now(), fetchedAt: now, repos: next }),
+      );
+    } catch {
+      // 写缓存失败不影响展示
+    }
+  } catch {
+    // 实时抓取失败：保留构建时注入的数据
+  }
+});
 
 // 英文为默认语言，/zh/ 下显示中文
 const route = useRoute();

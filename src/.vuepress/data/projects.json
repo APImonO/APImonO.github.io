@@ -1,7 +1,47 @@
 {
-  "fetchedAt": "2026-12-26T12:24:04.800Z",
+  "fetchedAt": "2026-12-31T17:40:27.943Z",
   "source": "https://github.com/APImonO?tab=repositories",
   "repos": [
+    {
+      "name": "AutoAtlas",
+      "description": "AutoAtlas - the trust layer for AI code changes. Language-agnostic codebase compiler: audit, badge, gate, rewrite, Studio. Rust, 7 languages, GPL-3.0-or-later.",
+      "htmlUrl": "https://github.com/APImonO/AutoAtlas",
+      "homepage": "https://github.com/APImonO/AutoAtlas-releases",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "license": "Apache-2.0",
+      "topics": [
+        "ai-agents",
+        "architecture",
+        "code-quality",
+        "code-review",
+        "developer-tools",
+        "gplv3",
+        "mcp",
+        "rust",
+        "static-analysis",
+        "tauri"
+      ],
+      "pushedAt": "2026-12-31T17:34:09Z"
+    },
+    {
+      "name": "AutoAtlas-releases",
+      "description": "Official AutoAtlas Windows preview builds (CLI + Studio), SHA-256 checksums and release notes. GPL-3.0-or-later.",
+      "htmlUrl": "https://github.com/APImonO/AutoAtlas-releases",
+      "homepage": "https://github.com/APImonO/AutoAtlas",
+      "language": "PowerShell",
+      "stars": 0,
+      "forks": 0,
+      "license": "Apache-2.0",
+      "topics": [
+        "autoatlas",
+        "developer-tools",
+        "releases",
+        "windows"
+      ],
+      "pushedAt": "2026-12-31T15:39:15Z"
+    },
     {
       "name": "dsh-local-kb",
       "description": "本地知识库（ONNX 中文向量 + MCP 服务 + DSH 插件）：不依赖外部服务，聊天时自动检索注入",

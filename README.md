@@ -21,11 +21,16 @@ pnpm fetch:projects  # 只刷新项目数据
 
 ## 项目区自动抓取
 
-首页的“开源项目 / Projects”不是手写的：`scripts/fetch-projects.mjs` 会抓取 `APImonO` 的 GitHub 公开仓库（排除 fork 和个人主页仓库，按最近更新排序，最多 12 个），写入 `src/.vuepress/data/projects.json`，再由 `ProjectList.vue` 渲染卡片（描述、语言、Stars、Fork、协议、topics、更新时间）。英文/中文页面共用同一份数据，界面文字按路径自动切换。
+首页的“开源项目 / Projects”不是手写的，分两层自动抓取（排除 fork 和个人主页仓库，按最近更新排序，最多 12 个）：
 
-- 抓取失败（断网、限流）时沿用上次缓存的 `projects.json`，不会让构建失败；
-- 可选环境变量 `GITHUB_TOKEN` 或 `GH_TOKEN` 提高 API 限额；不设时先匿名请求，失败再尝试 `gh` CLI；
-- 想排除别的仓库或改数量：改 `scripts/fetch-projects.mjs` 顶部的 `EXCLUDE` / `MAX_REPOS`。
+1. **构建时**：`scripts/fetch-projects.mjs` 抓取 `APImonO` 的 GitHub 公开仓库，写入 `src/.vuepress/data/projects.json`。这份数据用于首屏渲染、SEO，也是实时抓取失败时的兜底。
+2. **访客打开页面时**：`ProjectList.vue` 在浏览器里直接请求 GitHub API，成功后更新卡片与 “Updated” 日期，并把结果放进 `sessionStorage` 缓存 10 分钟；限流、断网或配额用完时继续显示构建时的数据。
+
+所以**新开的公开仓库不需要重新部署**，访客刷新页面（或等缓存过期）就能看到；浏览器端是匿名 GitHub API（每 IP 每小时 60 次），缓存会减少调用。
+
+- 英文/中文页面共用同一份数据和同一套抓取逻辑，界面文字按路径自动切换；
+- 构建脚本可选环境变量 `GITHUB_TOKEN` 或 `GH_TOKEN` 提高 API 限额；不设时先匿名请求，失败再尝试 `gh` CLI；
+- 想排除别的仓库或改数量：`scripts/fetch-projects.mjs` 和 `ProjectList.vue` 里的 `EXCLUDE` / `MAX_REPOS` 要一起改。
 
 ## 部署
 
